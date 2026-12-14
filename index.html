@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Green Guide</title>
+</head>
+<body>
+  <header>
+    <h1>Green Guide</h1>
+    <nav>
+      <a href="index.html">Scanner</a>
+      <a href="map.html">Map</a>
+      <a href="guide.html">Guide</a>
+      <a href="about.html">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Scan your waste</h2>
+    <p>Upload a photo or take one to find out where it goes.</p>
+
+    <section id="scanner">
+      <label for="photo-input">Choose a photo</label>
+      <input type="file" id="photo-input" accept="image/*">
+      <button id="scan-button">Scan</button>
+    </section>
+
+    <section id="preview-area">
+      <h3>Your photo</h3>
+      <div id="preview-box"></div>
+    </section>
+
+    <section id="result">
+      <h3>Result</h3>
+      <p>Category: <span id="result-category">-</span></p>
+      <p>Bin: <span id="result-bin">-</span></p>
+      <p>Tip: <span id="result-tip">-</span></p>
+      <p>Confidence: <span id="result-confidence">-</span></p>
+    </section>
+  </main>
+</body>
+</html>
