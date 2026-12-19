@@ -1,0 +1,517 @@
+/* Green Guide
+   one stylesheet for all four pages
+   (the rules I follow are written down in DESIGN.md) */
+
+/* fonts from Google Fonts, loaded here so the HTML doesn't need extra links */
+@import url("https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap");
+
+:root {
+  /* colours - green is the only accent */
+  --paper: #f7f6f1;
+  --paper-dark: #eeede6;
+  --surface: #ffffff;
+  --ink: #1c2421;
+  --muted: #5a625e;
+  --line: #d9dbd3;
+  --accent: #2f6b3f;
+  --accent-dark: #22512f;
+
+  /* serif for headings, sans for everything else */
+  --font-heading: "Source Serif 4", Georgia, serif;
+  --font-body: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+
+  /* font sizes: 14, 16, 20, 28, 40px */
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.75rem;
+  --text-2xl: 2.5rem;
+
+  /* spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 40px;
+  --space-6: 64px;
+
+  /* animation speed */
+  --fast: 0.2s;
+  --slow: 0.5s;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  border-top: 4px solid var(--accent);
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem; /* 17px */
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+a {
+  color: var(--accent);
+}
+
+::selection {
+  background-color: #cfe3d3;
+}
+
+/* shows where you are when using the Tab key */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+
+/* animations */
+
+/* content slides up a little and fades in when the page opens */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+main > * {
+  animation: fade-up var(--slow) ease-out both;
+}
+
+/* each part comes in a bit after the one before it */
+main > *:nth-child(2) { animation-delay: 0.05s; }
+main > *:nth-child(3) { animation-delay: 0.1s; }
+main > *:nth-child(4) { animation-delay: 0.15s; }
+main > *:nth-child(5) { animation-delay: 0.2s; }
+main > *:nth-child(6) { animation-delay: 0.25s; }
+main > *:nth-child(7) { animation-delay: 0.3s; }
+main > *:nth-child(8) { animation-delay: 0.35s; }
+
+
+/* header + menu */
+
+header {
+  /* same width as the text in main, so the lines match up */
+  width: calc(100% - 2 * var(--space-4));
+  max-width: 992px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding: var(--space-4) 0 var(--space-3);
+  border-bottom: 1px solid var(--line);
+}
+
+header h1 {
+  margin: 0;
+  font-size: var(--text-xl);
+  color: var(--accent);
+}
+
+nav {
+  display: flex;
+  gap: var(--space-4);
+}
+
+nav a {
+  position: relative;
+  padding-bottom: var(--space-1);
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color var(--fast);
+}
+
+/* the underline is a thin bar that grows from the left */
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 2px;
+  background-color: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--fast) ease-out;
+}
+
+nav a:hover {
+  color: var(--accent);
+}
+
+/* current page
+   each page has its own section id, so :has() tells which page we're on */
+body:has(#scanner) nav a[href="index.html"],
+body:has(#map-area) nav a[href="map.html"],
+body:has(#plastic) nav a[href="guide.html"],
+body:has(#team) nav a[href="about.html"] {
+  color: var(--accent);
+}
+
+nav a:hover::after,
+body:has(#scanner) nav a[href="index.html"]::after,
+body:has(#map-area) nav a[href="map.html"]::after,
+body:has(#plastic) nav a[href="guide.html"]::after,
+body:has(#team) nav a[href="about.html"]::after {
+  transform: scaleX(1);
+}
+
+
+/* main content */
+
+main {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-4) var(--space-6);
+}
+
+/* page title and the line under it */
+main > h2 {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-2xl);
+}
+
+main > p {
+  max-width: 60ch;
+  margin: 0 0 var(--space-5);
+  color: var(--muted);
+  font-size: var(--text-lg);
+}
+
+/* sections are divided by a line instead of sitting in boxes */
+section {
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--line);
+}
+
+section h3 {
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-lg);
+}
+
+section p {
+  max-width: 65ch;
+  margin: 0;
+}
+
+
+/* buttons */
+
+#photo-input {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+/* the browser's own "Choose File" button */
+#photo-input::file-selector-button {
+  margin-right: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  background-color: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--fast), color var(--fast);
+}
+
+#photo-input::file-selector-button:hover {
+  background-color: var(--ink);
+  color: #ffffff;
+}
+
+#scan-button {
+  margin-left: auto;
+  padding: 10px var(--space-5);
+  background-color: var(--accent);
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--fast), transform var(--fast), box-shadow var(--fast);
+}
+
+/* lifts up a little when you point at it */
+#scan-button:hover {
+  background-color: var(--accent-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(47, 107, 63, 0.25);
+}
+
+/* and pushes down when you click it */
+#scan-button:active {
+  transform: translateY(0) scale(0.97);
+  box-shadow: none;
+}
+
+
+/* scanner page */
+
+/* the upload panel is the only box, it's the main thing on the page */
+#scanner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  transition: border-color var(--fast);
+}
+
+/* the panel border turns green while you use it */
+#scanner:hover,
+#scanner:focus-within {
+  border-color: var(--accent);
+}
+
+#scanner label {
+  width: 100%;
+  font-weight: 600;
+}
+
+#preview-area {
+  margin-top: var(--space-5);
+}
+
+#preview-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 240px;
+  background-color: var(--paper-dark);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+/* hint text, only while the box is empty */
+#preview-box:empty::before {
+  content: "Your photo will show up here";
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+#preview-box img {
+  display: block;
+  max-width: 100%;
+  max-height: 420px;
+  animation: fade-up var(--slow) ease-out;
+}
+
+/* result rows: label left, answer right */
+#result p {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  max-width: none;
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+}
+
+#result span {
+  color: var(--ink);
+  font-weight: 600;
+  text-align: right;
+}
+
+/* wide screens: photo on the left, result on the right */
+@media (min-width: 800px) {
+  main:has(#scanner) {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    column-gap: var(--space-5);
+  }
+
+  main:has(#scanner) > h2,
+  main:has(#scanner) > p,
+  #scanner {
+    grid-column: 1 / -1;
+  }
+
+  #result {
+    margin-top: var(--space-5);
+  }
+}
+
+
+/* guide page (the main that has the #plastic section)
+   category name on the left, details on the right */
+
+main:has(#plastic) section {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  column-gap: var(--space-5);
+}
+
+main:has(#plastic) section h3 {
+  grid-row: span 3;
+  margin: 0;
+  font-size: var(--text-xl);
+}
+
+main:has(#plastic) section p {
+  margin-bottom: var(--space-1);
+}
+
+
+/* map page */
+
+#map-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 320px;
+  background-color: var(--paper-dark);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--muted);
+}
+
+/* lets the table scroll sideways on a small phone */
+#bin-list {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--surface);
+}
+
+th {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 2px solid var(--ink);
+  font-size: var(--text-sm);
+  text-align: left;
+  white-space: nowrap;
+}
+
+td {
+  padding: var(--space-3);
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+tbody tr {
+  transition: background-color var(--fast);
+}
+
+tbody tr:hover {
+  background-color: var(--paper);
+}
+
+
+/* about page */
+
+main:has(#team) > h2 {
+  margin-bottom: var(--space-4);
+}
+
+/* about page intro is the main description so it gets the heading font */
+main:has(#team) > p {
+  max-width: 42ch;
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  line-height: 1.35;
+}
+
+#team ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#team li {
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+#team li:last-child {
+  border-bottom: none;
+}
+
+
+/* phones */
+
+@media (max-width: 600px) {
+  header {
+    width: calc(100% - 2 * var(--space-3));
+    padding: var(--space-3) 0;
+  }
+
+  nav {
+    gap: var(--space-3);
+  }
+
+  main {
+    padding: var(--space-4) var(--space-3) var(--space-5);
+  }
+
+  main > h2 {
+    font-size: var(--text-xl);
+  }
+
+  main > p {
+    font-size: var(--text-md);
+  }
+
+  /* full width so it's easy to tap */
+  #scan-button {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  /* guide: name goes above the details */
+  main:has(#plastic) section {
+    grid-template-columns: 1fr;
+  }
+
+  main:has(#plastic) section h3 {
+    grid-row: auto;
+    margin-bottom: var(--space-2);
+  }
+
+  main:has(#team) > p {
+    font-size: var(--text-lg);
+  }
+}
+
+
+/* if someone has "reduce motion" turned on, switch the animations off */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
