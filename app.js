@@ -10,9 +10,13 @@ const BINS = {
 const $ = id => document.getElementById(id);
 let previewImg = null;
 
-$("photo-input").addEventListener("change", e => {
+// used by both inputs: "Choose a photo" and "Take a photo"
+function showPhoto(e) {
   const file = e.target.files[0];
   if (!file) return;
+  // clear the other input so only the photo in use shows a file name
+  const otherId = e.target.id === "photo-input" ? "camera-input" : "photo-input";
+  $(otherId).value = "";
   const img = new Image();
   img.onload = () => {
     previewImg = img;
@@ -20,7 +24,10 @@ $("photo-input").addEventListener("change", e => {
     $("preview-box").replaceChildren(img);
   };
   img.src = URL.createObjectURL(file);
-});
+}
+
+$("photo-input").addEventListener("change", showPhoto);
+$("camera-input").addEventListener("change", showPhoto);
 
 $("scan-button").addEventListener("click", async () => {
   if (!previewImg) { alert("Please choose a photo first."); return; }
