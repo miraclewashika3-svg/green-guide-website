@@ -3,7 +3,7 @@
 // <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web/dist/ort.min.js"></script>
 
 // ---- Settings (confirm these with Mohammed) ----
-const MODEL_PATH = "model/green_guide.onnx";
+const MODEL_PATH = "Model/green_guide.onnx";
 const IMAGE_SIZE = 224;                       // model input is 224 x 224
 // Category order MUST match the order the model was trained with.
 const LABELS = ["cardboard", "paper", "metal", "plastic", "glass", "trash"];
